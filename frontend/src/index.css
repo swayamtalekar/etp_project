@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, Cambria, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+
+  --color-paper: #F7F6F2;
+  --color-paper-alt: #EFECE6;
+  --color-surface: #FFFFFF;
+  --color-line: #E2DFD7;
+  --color-line-strong: #CFCBC1;
+  --color-ink: #15171A;
+  --color-ink-muted: #565B61;
+  --color-ink-subtle: #787D83;
+  --color-brand: #173B34;
+  --color-brand-hover: #0F2A24;
+  --color-brand-soft: #EBF2EF;
+  --color-urgent: #C4432B;
+  --color-urgent-soft: #FDF1EE;
+  --color-critical: #991B1B;
+  --color-critical-soft: #FEECEB;
+  --color-warn: #A66D0F;
+  --color-warn-soft: #FBF5E6;
+  --color-ok: #256448;
+  --color-ok-soft: #ECF5F0;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F7F6F2;
+    color: #15171A;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button, a, select, input, textarea {
+    font-family: inherit;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.card-paper {
+  background-color: #FFFFFF;
+  border: 1px solid #E2DFD7;
+  box-shadow: 0 1px 2px rgba(21, 23, 26, 0.035);
+}
+
+/* Subtle horizontal scrollbar hiding for compact strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom thin scrollbars inside panels */
+.panel-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.panel-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.panel-scroll::-webkit-scrollbar-thumb {
+  background: #D7D3CA;
+  border-radius: 999px;
+}
+.panel-scroll::-webkit-scrollbar-thumb:hover {
+  background: #BDB8AD;
+}
+
+@keyframes subtleSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in-soft {
+  animation: subtleSlideIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(23, 59, 52, 0.32); }
+  70% { box-shadow: 0 0 0 7px rgba(23, 59, 52, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(23, 59, 52, 0); }
+}
+
+.live-dot {
+  animation: pulseRing 2.2s infinite;
+}
